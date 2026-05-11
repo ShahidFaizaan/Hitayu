@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #0a0f1e;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1526; }
+  ::-webkit-scrollbar-thumb { background: #14b8a6; border-radius: 3px; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(13, 21, 38, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-card {
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(20, 184, 166, 0.15);
+    border-radius: 1rem;
+  }
+  .btn-primary {
+    @apply bg-teal-500 hover:bg-teal-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/20 hover:shadow-teal-400/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply bg-transparent border border-teal-500/50 text-teal-400 hover:bg-teal-500/10 font-semibold px-6 py-3 rounded-xl transition-all duration-200;
+  }
+  .btn-danger {
+    @apply bg-red-500/80 hover:bg-red-500 text-white font-semibold px-4 py-2 rounded-lg transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-400 mb-1.5;
+  }
+  .severity-LOW {
+    @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+  .severity-MODERATE {
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+  .severity-CRITICAL {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-200 font-medium;
+  }
+  .nav-link.active {
+    @apply text-teal-400 bg-teal-500/10 border border-teal-500/20;
+  }
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+  .page-title {
+    @apply text-3xl font-bold bg-gradient-to-r from-teal-400 to-sky-400 bg-clip-text text-transparent;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-white;
+  }
+}
+
+/* Leaflet map dark theme overrides */
+.leaflet-container {
+  background: #0d1526 !important;
+  border-radius: 1rem;
+}
+.leaflet-tile-pane { filter: brightness(0.85) saturate(0.8); }
+.leaflet-popup-content-wrapper {
+  background: #111827 !important;
+  border: 1px solid rgba(20,184,166,0.3) !important;
+  color: #e2e8f0 !important;
+  border-radius: 12px !important;
+}
+.leaflet-popup-tip { background: #111827 !important; }
+
+/* Recharts */
+.recharts-text { fill: #94a3b8 !important; }
+.recharts-cartesian-axis-tick-value { fill: #64748b !important; }
+
+/* Animated gradient background */
+.hero-bg {
+  background: radial-gradient(ellipse at top left, rgba(20,184,166,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at bottom right, rgba(14,165,233,0.10) 0%, transparent 60%),
+              #0a0f1e;
+}
+
+/* Step wizard */
+.step-active { @apply bg-teal-500 text-white border-teal-500; }
+.step-done   { @apply bg-teal-700 text-teal-200 border-teal-700; }
+.step-pending { @apply bg-dark-700 text-slate-500 border-white/10; }
+
+/* Symptom checkbox pill */
+.symptom-pill {
+  @apply cursor-pointer px-3 py-1.5 rounded-lg border text-sm font-medium transition-all duration-150 select-none;
+  border-color: rgba(255,255,255,0.1);
+  color: #94a3b8;
+  background: rgba(255,255,255,0.03);
+}
+.symptom-pill:hover { border-color: rgba(20,184,166,0.4); color: #e2e8f0; }
+.symptom-pill.selected { background: rgba(20,184,166,0.15); border-color: #14b8a6; color: #5eead4; }
+
+/* Confidence bar animation */
+@keyframes fillBar { from { width: 0%; } to { width: var(--bar-width); } }
+.conf-bar { animation: fillBar 1s ease-out forwards; }
+
+/* Pulse dot for available specialist */
+@keyframes pulse-ring { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+.pulse-dot { animation: pulse-ring 1.5s ease-in-out infinite; }

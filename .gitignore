@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/.venv/
+env/
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+backend/__pycache__/
+backend/*/__pycache__/
+
+# Build
+dist/
+frontend/dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project Specific
+Hitayu_Project_Document.pdf
